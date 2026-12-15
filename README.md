@@ -3,7 +3,7 @@
 **A plain-language safety check for Solana tokens.** Connect your Phantom wallet (or paste any wallet or token address) and see which tokens show the warning signs of a rug pull, explained in one sentence anyone can understand.
 
 **Live app:** [https://rug-radar-lilac.vercel.app]
-**Demo video:** [ADD YOUR VIDEO LINK HERE]
+**Demo video:** [https://youtube.com/shorts/Vo76c_Juwy8?si=7_xSeBxKGIMhneUj]
 
 ![Rug Radar results](docs/screenshot-results.png)
 
