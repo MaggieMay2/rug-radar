@@ -19,10 +19,14 @@ function isSolanaAddress(s: string): boolean {
 }
 
 async function getTokenAccounts(owner: string, programId: string): Promise<any[]> {
-  const rpc = process.env.HELIUS_RPC_URL;
-  if (!rpc) throw new Error("HELIUS_RPC_URL is not set on the server.");
+  // Tolerate stray text around the URL (e.g. a pasted "RPC URL: " label or quotes).
+  const raw = process.env.HELIUS_RPC_URL ?? "";
+  const rpc = raw.match(/https?:\/\/\S+/)?.[0]?.replace(/["']+$/, "");
+  if (!rpc) throw new Error("The Solana RPC isn't set up correctly on the server.");
 
-  const res = await fetch(rpc, {
+  let res: Response;
+  try {
+    res = await fetch(rpc, {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({
@@ -32,7 +36,11 @@ async function getTokenAccounts(owner: string, programId: string): Promise<any[]
       params: [owner, { programId }, { encoding: "jsonParsed" }],
     }),
     cache: "no-store",
-  });
+    });
+  } catch {
+    // Never echo the RPC URL: it contains the API key.
+    throw new Error("Couldn't reach the Solana network. Please try again in a moment.");
+  }
   if (!res.ok) throw new Error(`Solana RPC returned an error (${res.status}).`);
   const json = await res.json();
   if (json.error) {

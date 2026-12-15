@@ -7,11 +7,16 @@ export async function cg(path: string, revalidateSeconds: number): Promise<any> 
   const key = process.env.COINGECKO_API_KEY;
   if (!key) throw new Error("COINGECKO_API_KEY is not set on the server.");
 
-  const res = await fetch(`${BASE}${path}`, {
-    headers: { accept: "application/json", "x-cg-demo-api-key": key },
-    // Cache responses so we stay inside the Demo plan's 30 calls/minute.
-    next: { revalidate: revalidateSeconds },
-  } as RequestInit);
+  let res: Response;
+  try {
+    res = await fetch(`${BASE}${path}`, {
+      headers: { accept: "application/json", "x-cg-demo-api-key": key.trim() },
+      // Cache responses so we stay inside the Demo plan's 30 calls/minute.
+      next: { revalidate: revalidateSeconds },
+    } as RequestInit);
+  } catch {
+    throw new Error("Couldn't reach CoinGecko. Please try again in a moment.");
+  }
 
   if (res.status === 404) return null;
   if (res.status === 429) throw new Error("CoinGecko rate limit reached. Please wait a minute and try again.");
