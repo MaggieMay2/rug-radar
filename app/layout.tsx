@@ -1,20 +1,18 @@
-import type { Metadata } from 'next'
+import "./globals.css";
 
-export const metadata: Metadata = {
-  title: 'Rug Radar',
-  description: 'Spot Solana rug-pull risk signals before you buy.',
-}
+export const metadata = {
+  title: "Rug Radar: rug-pull risk signals for Solana tokens",
+  description:
+    "Connect your wallet and see, in plain language, which Solana tokens show the warning signs of a rug pull. Data by CoinGecko.",
+};
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body style={{ margin: 0, fontFamily: 'sans-serif', background: '#0f1117', color: '#f0f0f0' }}>
-        {children}
-      </body>
+      <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+      </head>
+      <body>{children}</body>
     </html>
-  )
+  );
 }
